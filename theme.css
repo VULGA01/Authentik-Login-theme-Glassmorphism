@@ -820,9 +820,11 @@ img.branding-logo {
 }
 
 /* Tighten the empty space above/below the logo so the login box isn't taller
-   than needed (default was 64px top / 24px bottom padding). */
-.pf-c-login__main-header.pf-c-brand,
-.pf-c-brand {
+   than needed (default was 64px top / 24px bottom padding).
+   Login header only: in the user interface the header logo itself is an
+   <img class="pf-c-brand"> with height: 2rem, and 48px of padding left it
+   with no content height, so it was in the DOM but invisible. */
+.pf-c-login__main-header.pf-c-brand {
     padding-top: 34px !important;
     padding-bottom: 14px !important;
 }
