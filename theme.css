@@ -2946,3 +2946,52 @@ a:focus-visible pf-tooltip[content]::after {
     --pf-c-form-control--focus--BorderBottomWidth: 0 !important;
 }
 /* ===== LIBRARY LIST VIEW + SEARCH + TOOLTIPS (authentik 2026.8+) - END ===== */
+
+/* ===== APP CARD MENU (⋮) - GLASS PANEL (authentik 2026.8+) - BEGIN ===== */
+/* The app card menu is a popover:
+   <menu class="pf-c-dropdown__menu" part="card-header-actions-menu" popover>
+   Without its own rule it inherits the solid, opaque dark
+   --pf-global--BackgroundColor--100, which is why it did not look like glass
+   unlike the user menu. Same glass look as :host(ak-user-switcher) .pf-c-dropdown__menu. */
+
+:host(ak-library-impl) [part="card-header-actions-menu"] {
+    background: rgba(18, 20, 26, 0.55) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+    backdrop-filter: blur(22px) saturate(140%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    padding: 6px !important;
+}
+
+/* Items: transparent and white, highlight only on hover/focus (like the user menu) */
+:host(ak-library-impl) [part="card-header-actions-menu"] .pf-c-dropdown__menu-item {
+    background: transparent !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    padding: 8px 12px !important;
+    text-shadow: none !important;
+}
+:host(ak-library-impl) [part="card-header-actions-menu"] a.pf-c-dropdown__menu-item:hover,
+:host(ak-library-impl) [part="card-header-actions-menu"] a.pf-c-dropdown__menu-item:focus-visible {
+    background: rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+}
+
+/* Info block (publisher/description) is not a link: no hover highlight */
+:host(ak-library-impl) [part="card-header-actions-menu"] div.pf-c-dropdown__menu-item:hover {
+    background: transparent !important;
+}
+:host(ak-library-impl) [part="card-header-action-publisher"] small {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+:host(ak-library-impl) [part="card-header-action-description"] {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Divider between the info block and "Edit application..." */
+:host(ak-library-impl) [part="card-header-actions-menu"] ak-divider {
+    --ak-c-divider--color: rgba(255, 255, 255, 0.12) !important;
+    margin: 6px 4px !important;
+}
+/* ===== APP CARD MENU (⋮) - GLASS PANEL (authentik 2026.8+) - END ===== */
